@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atmósfera Editorial | Madrid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#fa746f",
+                        "error": "#a83836",
+                        "secondary-dim": "#3a5764",
+                        "surface-dim": "#d4dbdf",
+                        "outline-variant": "#acb3b7",
+                        "background": "#f7f9fb",
+                        "primary-fixed": "#007afd",
+                        "tertiary": "#685781",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#e4ceff",
+                        "on-secondary-fixed": "#264350",
+                        "on-secondary-fixed-variant": "#435f6d",
+                        "tertiary-fixed-dim": "#d6c1f1",
+                        "surface-container-low": "#f0f4f7",
+                        "secondary-container": "#c9e7f7",
+                        "on-primary-fixed": "#ffffff",
+                        "on-error": "#fff7f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#2c3437",
+                        "primary-dim": "#0050aa",
+                        "secondary-fixed": "#c9e7f7",
+                        "on-error-container": "#6e0a12",
+                        "inverse-surface": "#0b0f10",
+                        "tertiary-container": "#e4ceff",
+                        "on-secondary-container": "#395663",
+                        "on-surface": "#2c3437",
+                        "on-tertiary-fixed": "#403157",
+                        "on-primary-container": "#000000",
+                        "on-surface-variant": "#596064",
+                        "inverse-primary": "#4a8eff",
+                        "surface-variant": "#dce4e8",
+                        "inverse-on-surface": "#9a9d9f",
+                        "on-primary-fixed-variant": "#f8f8ff",
+                        "on-tertiary-fixed-variant": "#5d4d76",
+                        "surface-tint": "#005cc1",
+                        "surface-container-high": "#e3e9ed",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-dim": "#5c4b74",
+                        "primary": "#005cc1",
+                        "on-secondary": "#f3faff",
+                        "error-dim": "#67040d",
+                        "outline": "#747c80",
+                        "secondary": "#466370",
+                        "on-tertiary": "#fef7ff",
+                        "primary-container": "#007afd",
+                        "on-primary": "#f9f8ff",
+                        "primary-fixed-dim": "#006ee5",
+                        "surface-container": "#eaeff2",
+                        "secondary-fixed-dim": "#bbd9e9",
+                        "on-tertiary-container": "#54436b",
+                        "surface-container-highest": "#dce4e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        html { font-size: 10px; }
+        body { font-family: 'Manrope', sans-serif; background-color: #f7f9fb; color: #2c3437; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-[2.4rem] py-[1.2rem] max-w-[144rem] mx-auto bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex items-center gap-[3.2rem] flex-1">
+<span class="text-[2rem] font-bold text-slate-900 dark:text-slate-50 tracking-tighter">Atmósfera Editorial</span>
+<!-- Search Interface -->
+<div class="relative max-w-[48rem] w-full group">
+<div class="flex items-center bg-surface-container-low px-[1.6rem] py-[0.8rem] rounded-xl focus-within:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-slate-400 mr-[1.2rem]">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-[1.4rem] font-body" placeholder="Buscar ciudad..." type="text"/>
+</div>
+<!-- Sugerencias Dropdown (Simulated) -->
+<div class="absolute top-full left-0 w-full mt-[0.8rem] bg-surface-container-lowest shadow-2xl rounded-xl p-[0.8rem] hidden group-focus-within:block border-none">
+<p class="text-slate-400 text-[1rem] font-label uppercase tracking-widest px-[1.2rem] py-[0.8rem]">Sugerencias</p>
+<div class="flex flex-col">
+<button class="flex items-center justify-between px-[1.2rem] py-[1rem] hover:bg-surface-container rounded-lg transition-colors text-left">
+<span class="text-[1.4rem] font-medium">Madrid, España</span>
+<span class="material-symbols-outlined text-slate-300 text-[1.8rem]">north_west</span>
+</button>
+<button class="flex items-center justify-between px-[1.2rem] py-[1rem] hover:bg-surface-container rounded-lg transition-colors text-left">
+<span class="text-[1.4rem] font-medium">Málaga, España</span>
+<span class="material-symbols-outlined text-slate-300 text-[1.8rem]">north_west</span>
+</button>
+<button class="flex items-center justify-between px-[1.2rem] py-[1rem] hover:bg-surface-container rounded-lg transition-colors text-left">
+<span class="text-[1.4rem] font-medium">Barcelona, España</span>
+<span class="material-symbols-outlined text-slate-300 text-[1.8rem]">north_west</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-[2.4rem]">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400 p-[1.2rem] hover:bg-slate-200/50 rounded-full cursor-pointer transition-all active:scale-95 duration-200">location_on</span>
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 p-[1.2rem] hover:bg-slate-200/50 rounded-full cursor-pointer transition-all active:scale-95 duration-200">settings</span>
+</nav>
+</header>
+<main class="pt-[10rem] pb-[4rem] px-[2.4rem] max-w-[144rem] mx-auto min-h-screen">
+<!-- Hero Section: Current Weather -->
+<section class="relative rounded-[3.2rem] overflow-hidden mb-[3.2rem] min-h-[50rem] flex flex-col justify-end p-[4rem] bg-gradient-to-br from-primary via-primary-container to-secondary-container text-on-primary">
+<div class="absolute inset-0 opacity-40 mix-blend-overlay">
+<img class="w-full h-full object-cover" data-alt="Wide cinematic shot of Madrid skyline at sunset with soft orange and blue clouds over historic buildings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYje-tU93lBaw1a5QfEMeX7_1DAYVkqV92elCwldEHt1JvTSWU8ff_ySpjxhGCrKI8ZDCixp8shTpZh3rZAQ5AKxMzQ7vMUFMXphmHoR-89wCaFlYCoWgk0DgmNKjoDFzEmZE8EKf5xr2UPxXe7u-VpyzsY9fZXRrOynNGx4n9gtdMKebxhjQn0DpCXq49iryC0O12kajeg6bYqNGVPQl8Kn6u5rRwctyJx9tce8Xn0Q2gY9ZmfbHOV34ChlS7eGvM213zJowfKg"/>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-[4rem]">
+<div class="max-w-[60rem]">
+<div class="flex items-center gap-[0.8rem] mb-[0.8rem]">
+<span class="material-symbols-outlined text-[2rem]">location_on</span>
+<h1 class="text-[3.2rem] font-headline font-bold tracking-tight">Madrid, España</h1>
+</div>
+<p class="text-[1.8rem] font-body opacity-90 mb-[2.4rem]">Hoy estará parcialmente nublado con brisas suaves por la tarde.</p>
+<div class="flex items-center gap-[4.8rem]">
+<div class="flex flex-col">
+<span class="text-[12rem] font-headline font-extrabold leading-none tracking-tighter">24°</span>
+<div class="flex items-center gap-[0.8rem] mt-[-1rem]">
+<span class="material-symbols-outlined text-[2.4rem]" data-weight="fill">wb_sunny</span>
+<span class="text-[2.4rem] font-medium">Soleado</span>
+</div>
+</div>
+<div class="h-[12rem] w-[1px] bg-white/20 hidden md:block"></div>
+<div class="grid grid-cols-2 gap-x-[3.2rem] gap-y-[1.6rem] font-label text-[1.4rem] uppercase tracking-wider">
+<div class="flex flex-col gap-[0.4rem]">
+<span class="opacity-60">Sensación</span>
+<span class="font-bold">26°C</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="opacity-60">Humedad</span>
+<span class="font-bold">42%</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="opacity-60">Viento</span>
+<span class="font-bold">12 km/h</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="opacity-60">UV</span>
+<span class="font-bold">Medio</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-[1.6rem] shrink-0">
+<button class="bg-surface-container-lowest text-primary px-[3.2rem] py-[1.6rem] rounded-xl font-bold text-[1.6rem] hover:scale-105 transition-transform flex items-center justify-center gap-[1.2rem] shadow-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+                        Guardar Ciudad
+                    </button>
+<button class="bg-white/10 backdrop-blur-md text-white px-[3.2rem] py-[1.6rem] rounded-xl font-bold text-[1.6rem] hover:bg-white/20 transition-colors flex items-center justify-center gap-[1.2rem]">
+                        Ver Mapa Detallado
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Forecast Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-[2.4rem]">
+<!-- Hourly Forecast (Wide Bento Item) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-[2.4rem] p-[3.2rem]">
+<div class="flex items-center justify-between mb-[3.2rem]">
+<h2 class="text-[2rem] font-headline font-bold">Pronóstico Próximas 24 Horas</h2>
+<span class="text-primary text-[1.2rem] font-label font-bold uppercase tracking-widest cursor-pointer">Ver reporte completo</span>
+</div>
+<div class="flex gap-[3.2rem] overflow-x-auto pb-[1.6rem] hide-scrollbar snap-x">
+<!-- Hourly Item 1 (Active) -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] rounded-2xl bg-secondary-container text-on-secondary-container snap-center">
+<span class="text-[1.2rem] font-label font-bold uppercase">Ahora</span>
+<span class="material-symbols-outlined text-[3.2rem]" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<span class="text-[2rem] font-bold">24°</span>
+</div>
+<!-- Hourly Item 2 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">16:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">partly_cloudy_day</span>
+<span class="text-[2rem] font-bold">25°</span>
+</div>
+<!-- Hourly Item 3 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">17:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">wb_sunny</span>
+<span class="text-[2rem] font-bold">26°</span>
+</div>
+<!-- Hourly Item 4 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">18:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">wb_sunny</span>
+<span class="text-[2rem] font-bold">24°</span>
+</div>
+<!-- Hourly Item 5 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">19:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">wb_twilight</span>
+<span class="text-[2rem] font-bold">22°</span>
+</div>
+<!-- Hourly Item 6 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">20:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">clear_night</span>
+<span class="text-[2rem] font-bold">20°</span>
+</div>
+<!-- Hourly Item 7 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">21:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">clear_night</span>
+<span class="text-[2rem] font-bold">19°</span>
+</div>
+<!-- Hourly Item 8 -->
+<div class="flex flex-col items-center gap-[1.6rem] shrink-0 p-[1.6rem] snap-center">
+<span class="text-[1.2rem] font-label text-slate-400 uppercase">22:00</span>
+<span class="material-symbols-outlined text-[3.2rem] text-primary">clear_night</span>
+<span class="text-[2rem] font-bold">18°</span>
+</div>
+</div>
+</div>
+<!-- Scientific Insights (Small Bento Item) -->
+<div class="bg-primary text-on-primary rounded-[2.4rem] p-[3.2rem] flex flex-col justify-between">
+<div>
+<h3 class="text-[1.2rem] font-label uppercase tracking-widest opacity-60 mb-[1.2rem]">Índice de Calidad del Aire</h3>
+<p class="text-[2.4rem] font-headline font-bold">Excelente (12 AQI)</p>
+<p class="text-[1.4rem] opacity-80 mt-[0.8rem]">El aire está muy limpio. Ideal para actividades al aire libre hoy.</p>
+</div>
+<div class="mt-[2.4rem] w-full h-[0.8rem] bg-white/20 rounded-full relative">
+<div class="absolute left-0 top-0 h-full w-[15%] bg-white rounded-full"></div>
+</div>
+</div>
+<!-- Precipitation Prob (Small Bento Item) -->
+<div class="bg-surface-container-high rounded-[2.4rem] p-[3.2rem] flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-[1.2rem] font-label uppercase tracking-widest text-slate-500 mb-[1.2rem]">Prob. de Lluvia</h3>
+<p class="text-[4rem] font-headline font-extrabold text-primary">5%</p>
+<p class="text-[1.4rem] text-slate-600">No se esperan precipitaciones en las próximas 48 horas.</p>
+</div>
+<span class="material-symbols-outlined absolute right-[-2rem] bottom-[-2rem] text-[12rem] text-primary/5 select-none">water_drop</span>
+</div>
+<!-- Secondary Metrics -->
+<div class="bg-surface-container-lowest rounded-[2.4rem] p-[3.2rem] grid grid-cols-2 gap-[2.4rem]">
+<div class="flex flex-col gap-[0.4rem]">
+<span class="text-[1.1rem] font-label uppercase text-slate-400">Visibilidad</span>
+<span class="text-[1.8rem] font-bold">16 km</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="text-[1.1rem] font-label uppercase text-slate-400">Punto Rocío</span>
+<span class="text-[1.8rem] font-bold">12°C</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="text-[1.1rem] font-label uppercase text-slate-400">Presión</span>
+<span class="text-[1.8rem] font-bold">1015 hPa</span>
+</div>
+<div class="flex flex-col gap-[0.4rem]">
+<span class="text-[1.1rem] font-label uppercase text-slate-400">Puesta Sol</span>
+<span class="text-[1.8rem] font-bold">20:42</span>
+</div>
+</div>
+<!-- Map Preview (Small Bento Item) -->
+<div class="bg-surface-container-lowest rounded-[2.4rem] overflow-hidden relative min-h-[20rem]">
+<img class="w-full h-full object-cover" data-alt="Satellite map view of the Iberian Peninsula showing clear skies and soft geographic textures" data-location="Madrid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-bA2xhuQMaL5euRQ8aivTocfJXk8yP9sVU76H24BNXSXwbZiXBT0gPLvV-cP-3BUPh1apf-rCB0gkzCSFAO-R560X6XTuaFFTwvR1RNNKAlfT_PHJ5wjd_Z7Bov0mytt_Y0JAbQbSXhl6eNS6JVoYZiYTMuTv1ZhlYHzew2bDOvdLsBu0UyPm2kzv94MOk-AK9SvxxJyoucolNfZ2c0MmIVN84xMY0IwCh7trKQUA29IxRyq0ZA_EvAfW_pkg-OfWX6kCBvY1pA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-[2rem]">
+<span class="text-white font-bold text-[1.4rem] flex items-center gap-[0.8rem]">
+<span class="material-symbols-outlined">map</span>
+                        Ver Radar en Vivo
+                    </span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-[4rem] px-[2.4rem] flex flex-col md:flex-row justify-between items-center gap-[1.6rem] bg-slate-100 dark:bg-slate-950 border-t-0">
+<div class="flex flex-col items-center md:items-start gap-[0.8rem]">
+<p class="font-jakarta text-[1.2rem] uppercase tracking-widest text-slate-400 dark:text-slate-600">
+                © 2024 Atmósfera Editorial. Datos meteorológicos de precisión científica.
+            </p>
+</div>
+<nav class="flex gap-[2.4rem]">
+<a class="font-jakarta text-[1.2rem] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-500 transition-all" href="#">Privacidad</a>
+<a class="font-jakarta text-[1.2rem] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-500 transition-all" href="#">Términos</a>
+<a class="font-jakarta text-[1.2rem] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-500 transition-all" href="#">Metodología</a>
+<a class="font-jakarta text-[1.2rem] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-500 transition-all" href="#">Contacto</a>
+</nav>
+</footer>
+</body></html>

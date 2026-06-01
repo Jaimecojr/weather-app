@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmósfera Editorial | El Tiempo</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@100..700,0..1,-50..200,20..48" rel="stylesheet"/>
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- TopAppBar -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <span class="logo-title">Atmósfera Editorial</span>
+                
+                <!-- Search Interface -->
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <!-- El formulario ayuda con enter key / submit event -->
+                        <form id="search-form" action="#">
+                            <input type="text" id="city-search" class="search-input" placeholder="Buscar ciudad..." autocomplete="off">
+                        </form>
+                    </div>
+                    <!-- Sugerencias Dropdown -->
+                    <div id="search-suggestions" class="search-suggestions hidden">
+                        <p class="suggestions-label">Sugerencias</p>
+                        <div id="suggestions-list" class="suggestions-list">
+                            <!-- Botones de sugerencia generados por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="header-nav">
+                <!-- Removido boton modal, mantenemos espacio por si luego se añaden ajustes -->
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content main-layout">
+        <!-- Columna principal del dashboard -->
+        <div class="main-column">
+            <!-- Mensaje inicial -->
+            <div id="initial-message" class="initial-message">
+                <span class="material-symbols-outlined empty-icon">travel_explore</span>
+                <h2>Busca una ciudad para ver el clima de hoy y las próximas 24 horas.</h2>
+            </div>
+
+            <!-- Dashboard principal -->
+            <div id="weather-dashboard" class="weather-dashboard hidden">
+                <!-- Hero Section: Current Weather -->
+                <section class="weather-hero">
+                    <div class="hero-bg-overlay"></div>
+                    <div class="hero-content">
+                        <div class="hero-info">
+                            <div class="hero-location">
+                                <span class="material-symbols-outlined">location_on</span>
+                                <h1 id="current-city-name" class="current-city-name">--</h1>
+                            </div>
+                            <p id="current-description" class="hero-desc">--</p>
+                            
+                            <div class="hero-metrics">
+                                <div class="hero-main-temp">
+                                    <span id="current-temp" class="temp-huge">--°</span>
+                                    <div class="hero-condition">
+                                        <span id="current-icon" class="material-symbols-outlined icon-fill text-2-4rem">wb_sunny</span>
+                                        <span id="current-weather-text" class="text-2-4rem">--</span>
+                                    </div>
+                                </div>
+                                <div class="hero-divider"></div>
+                                <div class="hero-extra-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-label">Sensación</span>
+                                        <span id="current-feels-like" class="metric-value">--</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Humedad</span>
+                                        <span id="current-humidity" class="metric-value">--</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Viento</span>
+                                        <span id="current-wind" class="metric-value">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button id="btn-save-city" class="btn-primary">
+                                <span class="material-symbols-outlined icon-fill">bookmark</span>
+                                Guardar Ciudad
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bento Forecast Grid -->
+                <section class="forecast-grid">
+                    <!-- Hourly Forecast -->
+                    <div class="bento-box hourly-bento">
+                        <div class="bento-header">
+                            <h2 class="bento-title">Pronóstico Próximas 24 Horas</h2>
+                        </div>
+                        <div class="hourly-slider-wrapper">
+                            <button id="btn-scroll-left" class="slider-btn slider-prev">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            
+                            <div id="hourly-list" class="hourly-list hide-scrollbar snap-container">
+                                <!-- Elementos generados por JS -->
+                            </div>
+                            
+                            <button id="btn-scroll-right" class="slider-btn slider-next">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+        
+        <!-- Columna Lateral: Ubicaciones Guardadas -->
+        <aside class="sidebar-column">
+            <div class="sidebar-header">
+                <h2>Ubicaciones Guardadas</h2>
+            </div>
+            
+            <div id="modal-empty-state" class="modal-empty-state hidden">
+                <p>No tienes ciudades guardadas.</p>
+            </div>
+
+            <div id="saved-locations-list" class="saved-locations-list">
+                <!-- Se poblará con JS -->
+            </div>
+            
+            <button id="btn-focus-search" class="btn-outline-dashed mt-2">
+                <span class="material-symbols-outlined">add</span>
+                Añadir Ubicación
+            </button>
+
+            <!-- Map Preview moved here -->
+            <div class="bento-box map-bento">
+                <iframe id="city-map-iframe" class="city-map-iframe" src="" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modal: Search Location -->
+    <div id="search-location-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="bento-title" style="font-size: 1.8rem; margin: 0;">Añadir ubicación</h2>
+                <button id="btn-close-search-modal" class="btn-icon">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div style="padding: 2.4rem;">
+                <div class="search-input-wrapper" style="border: 1px solid #747c80; background: var(--surface-container-lowest);">
+                    <span class="material-symbols-outlined search-icon">search</span>
+                    <input type="text" id="modal-city-search" class="search-input" placeholder="Ej. Madrid, Barcelona..." autocomplete="off">
+                </div>
+                <div id="modal-search-results" class="suggestions-list" style="margin-top: 1.6rem; max-height: 25rem; overflow-y: auto;">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 Atmósfera Editorial. Datos meteorológicos de precisión científica provistos por Open-Meteo.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
